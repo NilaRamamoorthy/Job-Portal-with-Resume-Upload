@@ -1,0 +1,24 @@
+{% extends 'jobs/base.html' %}
+{% block title %}{{ object.title }}{% endblock %}
+
+{% block content %}
+<h2>{{ object.title }}</h2>
+<p><strong>Company:</strong> {{ object.company }}</p>
+<p>{{ object.description }}</p>
+<p><small class="text-muted">Posted on {{ object.created_at|date:"M d, Y" }} by {{ object.poster.username }}</small></p>
+
+{% if user.is_authenticated %}
+  {% if has_applied %}
+    <p class="text-success">You've already applied to this job.</p>
+  {% else %}
+    <a href="{% url 'jobs:job-apply' object.pk %}" class="btn btn-primary">Apply Now</a>
+  {% endif %}
+
+  {% if user == object.poster %}
+    <a href="{% url 'jobs:job-update' object.pk %}" class="btn btn-secondary">Edit</a>
+    <a href="{% url 'jobs:job-delete' object.pk %}" class="btn btn-danger">Delete</a>
+  {% endif %}
+{% else %}
+  <p><a href="{% url 'login' %}?next={{ request.path }}">Login to apply</a></p>
+{% endif %}
+{% endblock %}

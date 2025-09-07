@@ -1,0 +1,8 @@
+{% extends "jobs/base.html" %}
+{% block title %}Logged Out{% endblock %}
+{% block content %}
+<div class="alert alert-info">
+    <p>You have been logged out.</p>
+    <a href="{% url 'login' %}" class="btn btn-primary">Log in again</a>
+</div>
+{% endblock %}

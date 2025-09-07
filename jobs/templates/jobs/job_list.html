@@ -1,0 +1,44 @@
+{% extends 'jobs/base.html' %}
+{% block title %}Job Listings{% endblock %}
+
+{% block content %}
+<h1>Available Jobs</h1>
+<form method="get" class="row g-3 mb-4">
+    <label>Search job</label>
+  <div class="col-md-4">{{ form.query }}</div>
+  <div class="col-md-2"><button class="btn btn-primary">Search</button></div>
+</form>
+
+{% for job in jobs %}
+<div class="card mb-3">
+  <div class="card-body">
+    <h5><a href="{{ job.get_absolute_url }}">{{ job.title }}</a></h5>
+    <p class="text-muted">{{ job.company }} • Posted on {{ job.created_at|date:"M d, Y" }}</p>
+  </div>
+</div>
+{% empty %}
+<p>No jobs found.</p>
+{% endfor %}
+
+<nav aria-label="Jobs pagination">
+  <ul class="pagination justify-content-center">
+    {% if page_obj.has_previous %}
+      <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if request.GET.query %}&query={{ request.GET.query }}{% endif %}">Previous</a></li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">Previous</span></li>
+    {% endif %}
+    {% for num in page_obj.paginator.page_range %}
+      {% if num == page_obj.number %}
+        <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+      {% elif num >= page_obj.number|add:"-2" and num <= page_obj.number|add:"2" %}
+        <li class="page-item"><a class="page-link" href="?page={{ num }}{% if request.GET.query %}&query={{ request.GET.query }}{% endif %}">{{ num }}</a></li>
+      {% endif %}
+    {% endfor %}
+    {% if page_obj.has_next %}
+      <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}{% if request.GET.query %}&query={{ request.GET.query }}{% endif %}">Next</a></li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">Next</span></li>
+    {% endif %}
+  </ul>
+</nav>
+{% endblock %}

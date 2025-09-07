@@ -1,0 +1,11 @@
+{% extends 'jobs/base.html' %}
+{% block title %}{% if object %}Edit Job{% else %}Post a Job{% endif %}{% endblock %}
+
+{% block content %}
+<h2>{% if object %}Edit Job{% else %}Post a Job{% endif %}</h2>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn btn-success">Save</button>
+</form>
+{% endblock %}

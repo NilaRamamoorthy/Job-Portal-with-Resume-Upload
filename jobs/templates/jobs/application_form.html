@@ -1,0 +1,11 @@
+{% extends 'jobs/base.html' %}
+{% block title %}Apply to {{ job.title }}{% endblock %}
+
+{% block content %}
+<h2>Applying: {{ job.title }} at {{ job.company }}</h2>
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn btn-primary">Submit Application</button>
+</form>
+{% endblock %}
